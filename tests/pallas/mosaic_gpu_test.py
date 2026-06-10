@@ -3526,7 +3526,8 @@ class PallasCallTest(PallasTest, jtu.CudaArchSpecificTest):
     else:
       cluster = (1, 2)
 
-    x = jnp.arange(2 * 256, dtype=jnp.float32).reshape(2, 256)
+    x = jnp.arange(2 * 64 * 32, dtype=jnp.float32).reshape(2, 64, 32)
+    transforms = self.default_transforms(dtype=jnp.float32)
 
     y = self.kernel(
         kernel,
